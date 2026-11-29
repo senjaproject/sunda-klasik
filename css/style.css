@@ -1,0 +1,878 @@
+
+/* ========================================
+   VINTAGE WEDDING INVITATION
+   Theme: Antique / Sepia / Winter
+======================================== */
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #e9dfcf;
+    color: #554433;
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
+}
+
+/* PALET WARNA */
+:root {
+    --cream: #e9dfcf;
+    --paper: #f4ecdf;
+    --brown: #6d5038;
+    --dark-brown: #39291e;
+    --gold: #ad9060;
+    --soft-gold: #c8b18a;
+}
+
+/* ========================================
+   SNOW CANVAS
+======================================== */
+
+#snowCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* ========================================
+   VINTAGE FILM OVERLAY
+======================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 55%,
+            rgba(48, 33, 20, 0.17) 100%
+        );
+
+    mix-blend-mode: multiply;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1001;
+
+    opacity: 0.12;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+
+/* ========================================
+   COVER / PEMBUKA
+======================================== */
+
+.cover {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    background: #211d19;
+}
+
+.cover-video {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    filter: sepia(35%) brightness(0.65) contrast(1.05);
+}
+
+.cover-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(25, 18, 13, 0.25),
+            rgba(25, 18, 13, 0.65)
+        );
+}
+
+.cover-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(90%, 650px);
+    text-align: center;
+
+    padding: 40px 20px;
+    color: #f3e6d0;
+
+    animation: coverAppear 2s ease both;
+}
+
+.cover-subtitle {
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.cover-content h1 {
+    font-size: clamp(35px, 7vw, 75px);
+    font-weight: normal;
+    font-style: italic;
+    line-height: 1.2;
+
+    color: #e8d1a5;
+
+    margin-bottom: 18px;
+}
+
+.cover-date {
+    letter-spacing: 3px;
+    font-size: 14px;
+    margin-bottom: 50px;
+}
+
+.cover-to {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+#openInvitation {
+    padding: 13px 30px;
+
+    border: 1px solid #d4b886;
+    background: rgba(55, 39, 25, 0.65);
+
+    color: #f1dfbe;
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+    letter-spacing: 1px;
+
+    transition: 0.4s;
+}
+
+#openInvitation:hover {
+    background: #c1a477;
+    color: #38281c;
+    transform: translateY(-3px);
+}
+
+/* ========================================
+   MAIN INVITATION
+======================================== */
+
+.hidden {
+    display: none !important;
+}
+
+.section {
+    position: relative;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+#mainInvitation {
+    background:
+        linear-gradient(
+            rgba(239, 230, 214, 0.93),
+            rgba(239, 230, 214, 0.93)
+        ),
+        #e9dfcf;
+}
+
+/* ========================================
+   TYPOGRAPHY
+======================================== */
+
+.section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #92744e;
+    margin-bottom: 22px;
+}
+
+.section h2 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: normal;
+    font-style: italic;
+    color: #6b4f36;
+    margin-bottom: 35px;
+}
+
+.ornament {
+    color: #a68a5e;
+    font-size: 28px;
+    margin: 25px 0;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 70px);
+    font-weight: normal;
+    font-style: italic;
+    color: #75583b;
+}
+
+.hero-date {
+    margin-top: 20px;
+    letter-spacing: 3px;
+    font-size: 15px;
+}
+
+.hero-text {
+    max-width: 500px;
+    margin: auto;
+    line-height: 2;
+    font-size: 16px;
+    color: #66523e;
+}
+
+/* ========================================
+   PHOTO CARDS
+======================================== */
+
+.photo-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.photo-card {
+    position: relative;
+
+    width: min(90%, 480px);
+    margin: auto;
+
+    padding: 12px;
+
+    background: #f6eee1;
+
+    border: 1px solid #c8b18a;
+
+    box-shadow:
+        0 15px 40px rgba(66, 44, 25, 0.15),
+        0 0 0 5px rgba(198, 175, 137, 0.15);
+
+    overflow: hidden;
+}
+
+.photo-card img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-height: 680px;
+    object-fit: cover;
+
+    filter:
+        sepia(18%)
+        contrast(0.96)
+        saturate(0.85);
+
+    transition:
+        transform 1.5s ease,
+        filter 1.5s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.035);
+    filter: sepia(10%) contrast(1.02);
+}
+
+.photo-caption {
+    margin-top: 24px;
+
+    font-style: italic;
+    font-size: 17px;
+    letter-spacing: 1px;
+
+    color: #8c704d;
+}
+
+/* ========================================
+   PHOTO REVEAL ANIMATION - REVISI
+======================================== */
+
+/* Kondisi awal elemen reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
+}
+
+/* Saat elemen masuk layar */
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FOTO 1 - naik dan zoom lembut */
+.photo-one.show {
+    animation: photoRevealOne 1.5s ease both;
+}
+
+/* FOTO 2 - slide dari kiri */
+.photo-two.show {
+    animation: photoRevealTwo 1.5s ease both;
+}
+
+/* FOTO 3 - zoom dan rotasi lembut */
+.photo-three.show {
+    animation: photoRevealThree 1.6s ease both;
+}
+
+/* FOTO 4 - naik dari bawah */
+.photo-four.show {
+    animation: photoRevealFour 1.6s ease both;
+}
+
+/* Animasi Foto 1 */
+@keyframes photoRevealOne {
+    from {
+        opacity: 0;
+        transform: translateY(70px) scale(0.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Animasi Foto 2 */
+@keyframes photoRevealTwo {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animasi Foto 3 */
+@keyframes photoRevealThree {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotate(-5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+/* Animasi Foto 4 */
+@keyframes photoRevealFour {
+    from {
+        opacity: 0;
+        transform: translateY(100px) rotate(4deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+/* ========================================
+   COUPLE
+======================================== */
+
+.couple-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+
+    max-width: 1000px;
+    margin: auto;
+}
+
+.couple-card {
+    width: min(100%, 380px);
+
+    padding: 20px;
+
+    background: rgba(247, 239, 226, 0.65);
+    border: 1px solid #d2bd9a;
+
+    box-shadow: 0 10px 25px rgba(76, 49, 27, 0.08);
+}
+
+.couple-card img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+
+    border: 8px solid #f2e7d6;
+
+    filter: sepia(20%) saturate(0.85);
+}
+
+.couple-card h3 {
+    margin: 25px 0 15px;
+
+    font-size: 25px;
+    font-weight: normal;
+    font-style: italic;
+
+    color: #75583b;
+}
+
+.couple-card p {
+    line-height: 1.8;
+    color: #80674c;
+}
+
+/* ========================================
+   COUNTDOWN
+======================================== */
+
+.countdown-section {
+    background: #786044;
+    color: #f3e6d0;
+}
+
+.countdown-section h2 {
+    color: #f0dfc1;
+}
+
+.countdown-section .section-label {
+    color: #d6bd91;
+}
+
+#countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.count-box {
+    width: 95px;
+    padding: 20px 10px;
+
+    border: 1px solid #c5a979;
+    background: rgba(44, 32, 20, 0.18);
+}
+
+.count-box span {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.count-box small {
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+/* ========================================
+   EVENTS
+======================================== */
+
+.event-section {
+    background: #e2d5c1;
+}
+
+.event-card {
+    width: min(90%, 550px);
+    margin: 25px auto;
+
+    padding: 35px 25px;
+
+    background: #f3eadc;
+    border: 1px solid #bba17a;
+
+    box-shadow: 0 10px 30px rgba(71, 48, 28, 0.08);
+}
+
+.event-card h3 {
+    font-size: 27px;
+    font-weight: normal;
+    font-style: italic;
+
+    color: #75583b;
+    margin-bottom: 20px;
+}
+
+.event-card p {
+    line-height: 2;
+    color: #735b43;
+}
+
+/* ========================================
+   VIDEOS
+======================================== */
+
+.video-card {
+    width: min(90%, 800px);
+    margin: auto;
+
+    padding: 10px;
+
+    background: #f2e6d5;
+    border: 1px solid #c5a979;
+
+    box-shadow: 0 15px 35px rgba(61, 41, 24, 0.15);
+}
+
+.video-card video {
+    display: block;
+
+    width: 100%;
+    max-height: 600px;
+
+    background: #201a14;
+}
+
+/* ========================================
+   CLOSING
+======================================== */
+
+.closing {
+    background: #6b5339;
+    color: #f3e5cd;
+}
+
+.closing h2 {
+    color: #e6d2ae;
+}
+
+.closing p {
+    max-width: 550px;
+    margin: 20px auto;
+    line-height: 2;
+}
+
+.closing-name {
+    font-size: 35px;
+    font-style: italic;
+    color: #e6d2ae;
+}
+
+/* ========================================
+   MUSIC BUTTON
+======================================== */
+
+.music-button {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+
+    background: #765b3b;
+    border: 1px solid #d0b384;
+
+    color: #f3e5cd;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    z-index: 10000;
+
+    box-shadow: 0 5px 20px rgba(40, 26, 14, 0.25);
+}
+
+/* ========================================
+   COVER ANIMATION
+======================================== */
+
+@keyframes coverAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   RESPONSIVE MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .section {
+        padding: 70px 16px;
+    }
+
+    .cover-content {
+        padding: 25px 10px;
+    }
+
+    .cover-subtitle {
+        letter-spacing: 3px;
+    }
+
+    .cover-content h1 {
+        font-size: 42px;
+    }
+
+    .cover-date {
+        margin-bottom: 35px;
+    }
+
+    .photo-card {
+        width: 95%;
+        padding: 8px;
+    }
+
+    .couple-card img {
+        height: auto;
+        max-height: 500px;
+    }
+
+    .count-box {
+        width: 75px;
+        padding: 15px 5px;
+    }
+
+    .count-box span {
+        font-size: 26px;
+    }
+
+    .event-card {
+        padding: 25px 18px;
+    }
+
+    .closing-name {
+        font-size: 28px;
+    }
+
+    .music-button {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+/* ========================================
+   REDUCE MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+/* TOMBOL LOKASI */
+.location-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+
+    background: #8b6b45;
+    color: #fff8e7;
+
+    text-decoration: none;
+    border-radius: 30px;
+
+    font-family: serif;
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+.location-button:hover {
+    background: #6e5032;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+/* TOMBOL RSVP */
+.rsvp-button {
+    display: inline-block;
+    margin-top: 15px;
+    margin-left: 10px;
+    padding: 12px 25px;
+
+    background: #a77b68;
+    color: #fff8e7;
+
+    text-decoration: none;
+    border-radius: 30px;
+
+    font-family: serif;
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+.rsvp-button:hover {
+    background: #875d4b;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+/* =====================================
+   ORNAMEN VINTAGE - KARTU ACARA
+===================================== */
+
+.event-card {
+    position: relative;
+    border: 1px solid rgba(166, 130, 78, 0.65);
+    border-radius: 12px;
+    padding: 30px 25px;
+    background: rgba(255, 248, 235, 0.08);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: 0.4s ease;
+}
+
+/* Garis dekoratif di dalam kartu */
+.event-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(166, 130, 78, 0.35);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+/* Efek saat mouse diarahkan */
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    border-color: #c6a46a;
+}
+/* =====================================
+   VINTAGE DIVIDER
+===================================== */
+
+.vintage-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 80%;
+    max-width: 400px;
+    margin: 40px auto;
+    color: #b08d57;
+}
+
+.vintage-divider::before,
+.vintage-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #b08d57,
+        transparent
+    );
+}
+
+.vintage-divider span {
+    font-size: 22px;
+    color: #b08d57;
+}
+/* =====================================
+   ORNAMEN BUNGA VINTAGE
+===================================== */
+
+.vintage-section {
+    position: relative;
+}
+
+.vintage-section::before {
+    content: "❦";
+    position: absolute;
+    top: 15px;
+    left: 20px;
+
+    font-size: 35px;
+    color: #b08d57;
+    opacity: 0.65;
+
+    pointer-events: none;
+}
+
+.vintage-section::after {
+    content: "❦";
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+
+    font-size: 35px;
+    color: #b08d57;
+    opacity: 0.65;
+
+    transform: rotate(180deg);
+    pointer-events: none;
+}
+/* =====================================
+   JUDUL VINTAGE
+===================================== */
+
+.vintage-title {
+    text-align: center;
+    color: #b08d57;
+    font-family: "Cinzel", serif;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.vintage-title::after {
+    content: "❦";
+    display: block;
+    margin-top: 12px;
+    font-size: 22px;
+    color: #b08d57;
+}
+/* =====================================
+   ORNAMEN JUDUL KARTU ACARA
+===================================== */
+
+.event-card h3::after {
+    content: "❧";
+    display: block;
+    margin-top: 10px;
+    font-size: 20px;
+    color: #b08d57;
+    text-align: center;
+}

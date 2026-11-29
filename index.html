@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Undangan Pernikahan</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ANIMASI SALJU -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- COVER PEMBUKA -->
+    <section class="cover" id="cover">
+
+        <video class="cover-video" autoplay muted loop playsinline>
+            <source src="videos/cover.mp4" type="video/mp4">
+        </video>
+
+        <div class="cover-overlay"></div>
+
+        <div class="cover-content">
+            <p class="cover-subtitle">THE WEDDING OF</p>
+
+            <h1 id="namaCover">
+                Andi Bagya & Rosmiyati
+            </h1>
+
+            <p class="cover-date" id="tanggalCover">
+                12.11.2026
+            </p>
+
+            <p class="cover-to">
+                Kepada Yth.
+                <br>
+                Bapak/Ibu/Saudara/i
+            </p>
+
+            <button id="openInvitation">
+                ✦ Buka Undangan ✦
+            </button>
+        </div>
+
+    </section>
+        <div class="vintage-divider">
+        <span>❧</span>
+        </div>
+
+    <!-- ISI UNDANGAN -->
+    <main id="mainInvitation" class="hidden">
+
+        <!-- HERO -->
+        <section class="hero section">
+
+            <p class="section-label">WE ARE GETTING MARRIED</p>
+
+            <h1 id="namaPasangan">
+                Andi Bagya & Rosmiyati
+            </h1>
+
+            <p class="hero-date" id="tanggalAcara">
+                12.11.2026
+            </p>
+
+            <div class="ornament">
+                ❧ ❦ ❧
+            </div>
+
+            <p class="hero-text">
+                Dengan penuh rasa syukur dan kebahagiaan,
+                kami mengundang Anda untuk hadir dalam
+                hari istimewa kami.
+            </p>
+
+        </section>
+        <div class="vintage-divider">
+        <span>❧</span>
+        </div>
+
+        <!-- FOTO 1 -->
+        <section class="photo-section section">
+
+            <div class="photo-card reveal photo-one">
+                <img src="images/foto1.jpeg" alt="Foto pasangan 1">
+            </div>
+
+            <p class="photo-caption">
+                A beautiful beginning
+            </p>
+
+        </section>
+        <div class="vintage-divider">
+        <span>❧</span>
+        </div>
+
+        <!-- PROFIL MEMPELAI -->
+        <section class="couple section">
+
+            <p class="section-label">THE BRIDE & THE GROOM</p>
+
+            <h2>Pasangan Mempelai</h2>
+
+            <div class="couple-container">
+
+                <div class="couple-card reveal">
+                    <img src="images/foto2.jpeg" alt="Mempelai wanita">
+
+                    <h3>Rosmiyati</h3>
+
+                    <p>
+                        Putri dari Bapak Aminudi
+                        <br>
+                        & Ibu .Soleha
+                    </p>
+                </div>
+
+                <div class="couple-card reveal">
+                    <img src="images/foto1.jpeg" alt="Mempelai pria">
+
+                    <h3>Andi Bagya</h3>
+
+                    <p>
+                        Putra dari Bapak Mahmudin
+                        <br>
+                        & Ibu Zaenab
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+        <div class="vintage-divider">
+        <span>❧</span>
+        </div>
+
+        <!-- COUNTDOWN -->
+        <section class="countdown-section section">
+
+            <p class="section-label">SAVE THE DATE</p>
+
+            <h2>Menuju Hari Bahagia</h2>
+
+            <div id="countdown">
+                <div class="count-box">
+                    <span id="days">00</span>
+                    <small>Hari</small>
+                </div>
+
+                <div class="count-box">
+                    <span id="hours">00</span>
+                    <small>Jam</small>
+                </div>
+
+                <div class="count-box">
+                    <span id="minutes">00</span>
+                    <small>Menit</small>
+                </div>
+
+                <div class="count-box">
+                    <span id="seconds">00</span>
+                    <small>Detik</small>
+                </div>
+            </div>
+
+        </section>
+        <div class="vintage-divider">
+        <span>❧</span>
+        </div>
+
+        <!-- FOTO 2 -->
+        <section class="photo-section section">
+
+            <div class="photo-card reveal photo-two">
+                <img src="images/foto2.jpeg" alt="Foto pasangan 2">
+            </div>
+
+            <p class="photo-caption">
+                A timeless love
+            </p>
+
+        </section>
+        <div class="vintage-divider">
+        <span>❧</span>
+        </div>
+
+        <!-- ACARA -->
+        <section class="event-section section vintage-section">
+
+            <p class="section-label">WEDDING CELEBRATION</p>
+
+            <h2 class="vintage-title">Detail Acara</h2>
+
+            <div class="event-card reveal">
+
+                <h3>Akad Nikah</h3>
+
+                <p id="akadDate">
+                    Hari & Tanggal
+                </p>
+
+                <p id="akadTime">
+                    Waktu acara
+                </p>
+
+                <p id="akadLocation">
+                    Lokasi acara
+                </p>
+
+            </div>
+
+            <div class="event-card reveal">
+
+                <h3>Resepsi</h3>
+
+                <p id="resepsiDate">
+                    Hari & Tanggal
+                </p>
+
+                <p id="resepsiTime">
+                    Waktu acara
+                </p>
+
+                <p id="resepsiLocation">
+                    Lokasi acara
+                    <a 
+                     href="https://www.google.com/maps/search/?api=1&query=Nama+Gedung+dan+Kota"
+                     target="_blank"
+                    class="location-button">
+                    📍 Buka Lokasi
+                    </a>
+                    <a 
+                    href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20mengonfirmasi%20kehadiran."
+                    target="_blank"
+                    class="rsvp-button">
+                    💌 Konfirmasi Kehadiran
+                    </a>
+                    
+                </p>
+
+            </div>
+
+        </section>
+        <div class="vintage-divider">
+        <span>❧</span>
+        </div>
+
+        <!-- VIDEO 1 -->
+        <section class="video-section section">
+
+            <p class="section-label">OUR MEMORIES</p>
+
+            <h2>Kenangan Indah</h2>
+
+            <div class="video-card reveal">
+                <video controls playsinline preload="metadata">
+                    <source src="videos/video1.mp4" type="video/mp4">
+                </video>
+            </div>
+
+        </section>
+        <div class="vintage-divider">
+        <span>❧</span>
+        </div>
+
+        <!-- FOTO 3 -->
+        <section class="photo-section section">
+
+            <div class="photo-card reveal photo-three">
+                <img src="images/foto3.jpeg" alt="Foto pasangan 3">
+            </div>
+
+            <p class="photo-caption">
+                Forever and always
+            </p>
+
+        </section>
+        <div class="vintage-divider">
+        <span>❧</span>
+        </div>
+
+        <!-- VIDEO 2 -->
+        <section class="video-section section">
+
+            <p class="section-label">OUR STORY</p>
+
+            <h2>Sebuah Cerita</h2>
+
+            <div class="video-card reveal">
+                <video controls playsinline preload="metadata">
+                    <source src="videos/video2.mp4" type="video/mp4">
+                </video>
+            </div>
+
+        </section>
+        <div class="vintage-divider">
+        <span>❧</span>
+        </div>
+
+        <!-- FOTO 4 -->
+        <section class="photo-section section">
+
+            <div class="photo-card reveal photo-four">
+                <img src="images/foto4.jpeg" alt="Foto pasangan 4">
+            </div>
+
+            <p class="photo-caption">
+                Together in every season
+            </p>
+
+        </section>
+        <div class="vintage-divider">
+        <span>❧</span>
+        </div>
+
+        <!-- PENUTUP -->
+        <section class="closing section">
+
+            <div class="ornament">
+                ❧ ❦ ❧
+            </div>
+
+            <h2>Terima Kasih</h2>
+
+            <p>
+                Merupakan kebahagiaan bagi kami apabila
+                Anda berkenan hadir dan memberikan doa restu.
+            </p>
+
+            <p class="closing-name" id="namaPenutup">
+                Putra & Putri
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- MUSIK -->
+    <audio id="backgroundMusic" loop>
+        <source src="audio/musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- TOMBOL MUSIK -->
+    <button id="musicButton" class="music-button hidden">
+        ♫
+    </button>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
